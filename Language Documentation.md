@@ -1,4 +1,4 @@
-# Lang Doc
+# Lang Documentation
    
 ###### Example
 ```
