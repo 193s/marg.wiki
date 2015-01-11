@@ -13,14 +13,14 @@ MargのソースコードはASCII printable characters(0x21-0x7F) + 空白文字
 
 ## 1.1 識別子 - Identifiers
 ```
-Syntax:  
-  op      ::= opchar {opchar}  
-  varid   ::= lower idrest  
-  plainid ::= upper idrest  
-            | varid  
-            | op  
-  id      ::= plainid  
-  idrest  ::= {letter | digit} ['_' op]  
+Syntax:
+  op      ::= opchar {opchar}
+  varid   ::= lower idrest
+  plainid ::= upper idrest
+            | varid
+            | op
+  id      ::= plainid
+  idrest  ::= {letter | digit} ['_' op]
 ```
 
 ## 1.2 改行文字 - Newline Characters
