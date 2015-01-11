@@ -12,6 +12,7 @@ MargのソースコードはASCII printable characters(0x21-0x7F) + 空白文字
 6. 演算子文字 (Operator characters) : ASCII printable characters (0x20-0x7F)のうち上記を除くもの全てから成ります．  
 
 ## 1.1 識別子 - Identifiers
+```
 Syntax:  
   op      ::= opchar {opchar}  
   varid   ::= lower idrest  
@@ -20,8 +21,9 @@ Syntax:
             | op  
   id      ::= plainid  
   idrest  ::= {letter | digit} ['_' op]  
+```
 
-## 1.2 改行文字
+## 1.2 改行文字 - Newline Characters
 Syntax:  
   semi ::= ';' | nl {nl}  
 
@@ -77,10 +79,17 @@ Syntax:
 
 
 
-## 1.4 空白文字とコメント (Whitespace and Comments)
+## 1.4 空白文字とコメント - Whitespace and Comments
 トークンは空白文字あるいはコメントで分割できます．コメントには2つの形があります:  
 1. 一行コメント - Single-line Comment  
  `#`から行末までがコメントとして扱われます．  
 2. 複数行コメント - Multi-line Comment  
  `#--`から`--#`までがコメントとして扱われます．  
+
+
+
+# 2 識別子，名前，スコープ - Identifiers, Name, and Scopes
+束縛(bindings)
+
+
 
