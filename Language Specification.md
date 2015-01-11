@@ -2,88 +2,88 @@
 
 
 # 1 字句構文 - Lexical Structure
-MargのソースコードはASCII printable characters(0x21-0x7F) + 空白文字(\s: TAB(0x09), Space(0x20), LF(0x0A), ...)で構成されます．
-トークンの組み立てにあたり，文字は次の区分に従って区別されます．
-1. 空白文字 (Whitespace characters) : 0x20 | 0x09 | 0x0D | 0x0A
-2. 文字 (Letters) : 小文字，大文字，その他いろいろ
-3. 10進文字 (Digits) : '0' | ... | '9'
-4. 括弧 (Parentheses) : '(' | ')' | '[' | ']' | '{'
-5. 区切り文(Delimiter characters) : '`' | ''' | '"' | '.' | ';' | ','
-6. 演算子文字 (Operator characters) : ASCII printable characters (0x20-0x7F)のうち上記を除くもの全てから成ります．
+MargのソースコードはASCII printable characters(0x21-0x7F) + 空白文字(\s: TAB(0x09), Space(0x20), LF(0x0A), ...)で構成されます．  
+トークンの組み立てにあたり，文字は次の区分に従って区別されます．  
+1. 空白文字 (Whitespace characters) : 0x20 | 0x09 | 0x0D | 0x0A  
+2. 文字 (Letters) : 小文字，大文字，その他いろいろ  
+3. 10進文字 (Digits) : '0' | ... | '9'  
+4. 括弧 (Parentheses) : '(' | ')' | '[' | ']' | '{'  
+5. 区切り文(Delimiter characters) : '`' | ''' | '"' | '.' | ';' | ','  
+6. 演算子文字 (Operator characters) : ASCII printable characters (0x20-0x7F)のうち上記を除くもの全てから成ります．  
 
 ## 1.1 識別子 - Identifiers
-Syntax:
-  op      ::= opchar {opchar}
-  varid   ::= lower idrest
-  plainid ::= upper idrest
-            | varid
-            | op
-  id      ::= plainid
-  idrest  ::= {letter | digit} ['_' op]
+Syntax:  
+  op      ::= opchar {opchar}  
+  varid   ::= lower idrest  
+  plainid ::= upper idrest  
+            | varid  
+            | op  
+  id      ::= plainid  
+  idrest  ::= {letter | digit} ['_' op]  
 
 ## 1.2 改行文字
-Syntax:
-  semi ::= ';' | nl {nl}
+Syntax:  
+  semi ::= ';' | nl {nl}  
 
 ## 1.3 リテラル - Literals
-整数，文字，ブール値，文字列用のリテラルがあります．
-Syntax:
-  Literal ::= ['-'] integerLiteral
-            |  booleanLiteral
-            |  characterLiteral
-            |  stringLiteral
-            |  'null'
+整数，文字，ブール値，文字列用のリテラルがあります．  
+Syntax:  
+  Literal ::= ['-'] integerLiteral  
+            |  booleanLiteral  
+            |  characterLiteral  
+            |  stringLiteral  
+            |  'null'  
 
 ### 1.3.1 整数リテラル - Integer Literals
-Syntax:
-  integerLiteral ::= (decimalNumeral | hexNumeral)
-  decimalNumeral ::= '0' | nonZeroDigit {digit}
-  hexNumeral     ::= '0' 'x' hexDigit+
-  hexDigit       ::= digit | 'a' | ... | 'f'
-  digit          ::= '0' | nonZeroDigit
-  nonZeroDigit   ::= '1' | ... | '9'
+Syntax:  
+  integerLiteral ::= (decimalNumeral | hexNumeral)  
+  decimalNumeral ::= '0' | nonZeroDigit {digit}  
+  hexNumeral     ::= '0' 'x' hexDigit+  
+  hexDigit       ::= digit | 'a' | ... | 'f'  
+  digit          ::= '0' | nonZeroDigit  
+  nonZeroDigit   ::= '1' | ... | '9'  
 
 
 ### 1.3.2 真偽値リテラル - Boolean Literals
-Syntax:
-  booleanLiteral ::= 'o' | 'x'
+Syntax:  
+  booleanLiteral ::= 'o' | 'x'  
 
 ### 1.3.3 文字リテラル - Character Literals
-Syntax:
-  characterLiteral ::= '\'' printableChar '\''
-                     | '\'' charEscapeSeq '\''
+Syntax:  
+  characterLiteral ::= '\'' printableChar '\''  
+                     | '\'' charEscapeSeq '\''  
 
-文字リテラルは引用符で囲まれた単一文字です．
+文字リテラルは引用符で囲まれた単一文字です．  
 
 ### 1.3.4 文字列リテラル - String Literals
-Syntax:
-  stringLiteral ::= '\"' {stringElement} '\"'
-  stringElement ::= printableCharNoDoubleQuote | charEscapeSeq
+Syntax:  
+  stringLiteral ::= '\"' {stringElement} '\"'  
+  stringElement ::= printableCharNoDoubleQuote | charEscapeSeq  
 
-文字列リテラルはダブルクォートで囲まれた文字の並びです．文字は，印字可能であるか，エスケープシーケンスで記述されているかのいずれかです．
+文字列リテラルはダブルクォートで囲まれた文字の並びです．文字は，印字可能であるか，エスケープシーケンスで記述されているかのいずれかです．  
 
 ### 1.3.5 エスケープシーケンス - Escape Sequences
-次のエスエープシーケンスは，文字あるいは文字列リテラル中で認識されます．
-  \b  :  バックスペース BS
-  \t  :  水平タブ HT
-  \n  :  ラインフィード LF
-  \f  :  フォームフィード FF
-  \r  :  キャリッジリターン CR
-  \"  :  ダブルクォート "
-  \'  :  シングルクォート '
-  \\  :  バックスラッシュ \
+次のエスエープシーケンスは，文字あるいは文字列リテラル中で認識されます．  
+  \b  :  バックスペース BS  
+  \t  :  水平タブ HT  
+  \n  :  ラインフィード LF  
+  \f  :  フォームフィード FF  
+  \r  :  キャリッジリターン CR  
+  \"  :  ダブルクォート "  
+  \'  :  シングルクォート '  
+  \\  :  バックスラッシュ \  
 
-文字あるいは文字列リテラル中のバックスラッシュ文字が，有効なエスケープシーケンスを成さない場合，エラーが発生します．
+文字あるいは文字列リテラル中のバックスラッシュ文字が，有効なエスケープシーケンスを成さない場合，エラーが発生します．  
 
 
 
 ## 1.4 空白文字とコメント (Whitespace and Comments)
-トークンは空白文字あるいはコメントで分割できます．コメントには2つの形があります:
-1. 一行コメント
+トークンは空白文字あるいはコメントで分割できます．コメントには2つの形があります:  
+1. 一行コメント  
 ```
 # test
 ```
-2. 複数行コメント
+2. 複数行コメント  
 ```
 #--
 hoge
