@@ -24,43 +24,55 @@ Syntax:
 ```
 
 ## 1.2 改行文字 - Newline Characters
-Syntax:  
-  semi ::= ';' | nl {nl}  
+```
+Syntax:
+  semi ::= ';' | nl {nl}
+```
 
 ## 1.3 リテラル - Literals
 整数，文字，ブール値，文字列用のリテラルがあります．  
-Syntax:  
-  Literal ::= ['-'] integerLiteral  
-            |  booleanLiteral  
-            |  characterLiteral  
-            |  stringLiteral  
-            |  'null'  
+```
+Syntax:
+  Literal ::= ['-'] integerLiteral
+            |  booleanLiteral
+            |  characterLiteral
+            |  stringLiteral
+            |  'null'
+```
 
 ### 1.3.1 整数リテラル - Integer Literals
-Syntax:  
-  integerLiteral ::= (decimalNumeral | hexNumeral)  
-  decimalNumeral ::= '0' | nonZeroDigit {digit}  
-  hexNumeral     ::= '0' 'x' hexDigit+  
-  hexDigit       ::= digit | 'a' | ... | 'f'  
-  digit          ::= '0' | nonZeroDigit  
-  nonZeroDigit   ::= '1' | ... | '9'  
+```
+Syntax:
+  integerLiteral ::= (decimalNumeral | hexNumeral)
+  decimalNumeral ::= '0' | nonZeroDigit {digit}
+  hexNumeral     ::= '0' 'x' hexDigit+
+  hexDigit       ::= digit | 'a' | ... | 'f'
+  digit          ::= '0' | nonZeroDigit
+  nonZeroDigit   ::= '1' | ... | '9'
+```
 
 
 ### 1.3.2 真偽値リテラル - Boolean Literals
-Syntax:  
-  booleanLiteral ::= 'o' | 'x'  
+```
+Syntax:
+  booleanLiteral ::= 'o' | 'x'
+```
 
 ### 1.3.3 文字リテラル - Character Literals
-Syntax:  
-  characterLiteral ::= '\'' printableChar '\''  
-                     | '\'' charEscapeSeq '\''  
+```
+Syntax:
+  characterLiteral ::= '\'' printableChar '\''
+                     | '\'' charEscapeSeq '\''
+```
 
 文字リテラルは引用符で囲まれた単一文字です．  
 
 ### 1.3.4 文字列リテラル - String Literals
-Syntax:  
-  stringLiteral ::= '\"' {stringElement} '\"'  
-  stringElement ::= printableCharNoDoubleQuote | charEscapeSeq  
+```
+Syntax:
+  stringLiteral ::= '\"' {stringElement} '\"'
+  stringElement ::= printableCharNoDoubleQuote | charEscapeSeq
+```
 
 文字列リテラルはダブルクォートで囲まれた文字の並びです．文字は，印字可能であるか，エスケープシーケンスで記述されているかのいずれかです．  
 
