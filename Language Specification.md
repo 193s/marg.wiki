@@ -101,7 +101,26 @@ Syntax:
 
 
 # 2 識別子，名前，スコープ - Identifiers, Name, and Scopes
-束縛(bindings)
+そのうち書きます
+
+# 3 宣言と定義 - Basic Declarations and Definitions
+```
+Syntax:
+  Dcl ::= 'let' ValDcl
+        | 'def' FunDcl
+```
+*宣言*は名前を導入します．
+
+# 3.1 値宣言と定義 - Value Declarations and Definitions
+```
+Syntax:
+  Dcl    ::= 'let' ValDcl
+  ValDcl ::= ids ':' Type
+  Def    ::= 'let' PatDef
+  PatDef ::= Pattern2 [':' Type] '=' Expr
+  id     ::= id {',' id}
+```
+値宣言`val x : T`は，型Tの値の名前としてxを導入します．
 
 
 
