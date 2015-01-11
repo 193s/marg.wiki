@@ -111,7 +111,7 @@ Syntax:
 ```
 *宣言*は名前を導入します．
 
-# 3.1 値宣言と定義 - Value Declarations and Definitions
+## 3.1 値宣言と定義 - Value Declarations and Definitions
 ```
 Syntax:
   Dcl    ::= 'let' ValDcl
