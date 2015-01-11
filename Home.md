@@ -1,1 +1,1 @@
-Welcome to the marg wiki!
+[言語仕様 - https://github.com/193s/marg/wiki/Language-Specification](https://github.com/193s/marg/wiki/Language-Specification)
