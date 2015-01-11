@@ -9,7 +9,7 @@ MargのソースコードはASCII printable characters(0x21-0x7F) + 空白文字
 3. 10進文字 (Digits) : '0' | ... | '9'  
 4. 括弧 (Parentheses) : '(' | ')' | '[' | ']' | '{'  
 5. 区切り文(Delimiter characters) : '`' | ''' | '"' | '.' | ';' | ','  
-6. 演算子文字 (Operator characters) : ASCII printable characters (0x20-0x7F)のうち上記を除くもの全てから成ります．  
+6. 演算子文字 (Operator characters) : ASCII printable characters (0x20-0x7E)のうち上記を除くもの全てから成ります．  
 
 ## 1.1 識別子 - Identifiers
 ```
