@@ -120,7 +120,7 @@ Syntax:
   PatDef ::= Pattern2 [':' Type] '=' Expr
   id     ::= id {',' id}
 ```
-値宣言`val x : T`は，型Tの値の名前としてxを導入します．
+値宣言`let x : T`は，型Tの値の名前としてxを導入します．
 
 
 
