@@ -132,7 +132,29 @@ Syntax:
 ## 3.3 関数宣言と定義 - Function Declarations and Definitions
 ```
 Syntax:
+  Dcl                 ::= 'def' FuncDcl
+  FuncDcl             ::= FuncSig ':' Type
+  Def                 ::= 'def' FuncDef
+  FuncDef             ::= FuncSig [':' Type] '=' Expr
+  FuncSig             ::= id [FuncTypeParamClause] ParamClauses
+  FuncTypeParamClause ::= '[' TypeParam {',' TypeParam} ']'
+  ParamClauses        ::= {ParamClause}
+  ParamClause         ::= [nl] '(' [Params] ')'
+  Params              ::= Param {',' Param}
+  Param               ::= id [':' ParamType]
+  ParamType           ::= Type
 ```
+関数宣言はdef f psig: Tの形をとります．
+ここで，fは関数名，psigはそのパラメータシグニチャ，Tはその結果型です．
+関数定義def f psig: T = eは，*関数本体*e, すなわち関数の結果を定義する式も含んでいます．
 
-
+## 3.3 インポート節 - Import Clauses
+```
+Syntax:
+  Import          ::= 'import' ImportExpr {',' ImportExpr}
+  ImportExpr      ::= StableId '.' (id | '*' | ImportSelectors)
+  ImportSelectors ::= '{' {ImportSelector ','}
+                      (ImportSelector | '*') '}'
+  ImportSelector  ::= id
+```
 
