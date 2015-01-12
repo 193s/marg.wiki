@@ -118,7 +118,7 @@ Syntax:
   ValDcl ::= ids ':' Type
   Def    ::= 'let' PatDef
   PatDef ::= Pattern2 [':' Type] '=' Expr
-  id     ::= id {',' id}
+  ids    ::= id {',' id}
 ```
 値宣言`let x : T`は，型Tの値の名前としてxを導入します．
 
