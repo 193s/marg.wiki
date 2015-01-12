@@ -122,5 +122,17 @@ Syntax:
 ```
 値宣言`let x : T`は，型Tの値の名前としてxを導入します．
 
+## 3.2 型パラメータ - Type Parameters
+```
+Syntax:
+  TypeParamClause  ::= '[' TypeParam {',' TypeParam} ']'
+  TypeParam        ::= id [TypeParamClause] [':' Type]
+```
+
+## 3.3 関数宣言と定義 - Function Declarations and Definitions
+```
+Syntax:
+```
+
 
 
