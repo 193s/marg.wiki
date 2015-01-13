@@ -148,13 +148,14 @@ Syntax:
 ここで，fは関数名，psigはそのパラメータシグニチャ，Tはその結果型です．
 関数定義def f psig: T = eは，*関数本体*e, すなわち関数の結果を定義する式も含んでいます．
 
-## 3.3 インポート節 - Import Clauses
+## 3.3 use節 - Use Clauses
 ```
 Syntax:
-  Import          ::= 'import' ImportExpr {',' ImportExpr}
+  Import          ::= 'use' ImportExpr {',' ImportExpr}
   ImportExpr      ::= StableId '.' (id | '*' | ImportSelectors)
   ImportSelectors ::= '{' {ImportSelector ','}
                       (ImportSelector | '*') '}'
   ImportSelector  ::= id
 ```
+Javaにおけるimportと同じです．
 
