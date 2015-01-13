@@ -154,5 +154,14 @@ Syntax:
   Import          ::= 'use' ImportExpr
   ImportExpr      ::= StableId '.' (id | '*')
 ```
-Javaにおけるimportと同じです．
+Javaにおけるimportと同様に，パッケージあるいはクラスをインポートします．
+
+## 4 式 - Expressions
+```
+Syntax:
+  Expr  ::= (Bindings | id | '_') '=>' Expr
+          | Expr1
+  Expr1 ::= 'if' Expr ':' {nl} Expr ['else' Expr]
+          | 'for' id '<-' Expr ':' {nl} Expr
+```
 
