@@ -151,11 +151,8 @@ Syntax:
 ## 3.3 use節 - Use Clauses
 ```
 Syntax:
-  Import          ::= 'use' ImportExpr {',' ImportExpr}
-  ImportExpr      ::= StableId '.' (id | '*' | ImportSelectors)
-  ImportSelectors ::= '{' {ImportSelector ','}
-                      (ImportSelector | '*') '}'
-  ImportSelector  ::= id
+  Import          ::= 'use' ImportExpr
+  ImportExpr      ::= StableId '.' (id | '*')
 ```
 Javaにおけるimportと同じです．
 
