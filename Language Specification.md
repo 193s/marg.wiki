@@ -43,7 +43,8 @@ Syntax:
 ### 1.3.1 整数リテラル - Integer Literals
 ```
 Syntax:
-  integerLiteral ::= (decimalNumeral | hexNumeral)
+  integerLiteral ::= decimalNumeral
+                   | hexNumeral
   decimalNumeral ::= '0' | nonZeroDigit {digit}
   hexNumeral     ::= '0' 'x' hexDigit+
   hexDigit       ::= digit | 'a' | ... | 'f'
@@ -57,6 +58,7 @@ Syntax:
 Syntax:
   booleanLiteral ::= 'o' | 'x'
 ```
+oは真，xは偽を表します．
 
 ### 1.3.3 文字リテラル - Character Literals
 ```
