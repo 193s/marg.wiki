@@ -14,7 +14,7 @@ MargのソースコードはASCII printable characters(0x21-0x7F) + 空白文字
 ## 1.1 識別子 - Identifiers
 ```
 Syntax:
-  op      ::= opchar {opchar}
+  op      ::= opchar+
   varid   ::= lower idrest
   plainid ::= upper idrest
             | varid
