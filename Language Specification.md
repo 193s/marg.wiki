@@ -14,7 +14,7 @@ MargのソースコードはASCII printable characters(0x21-0x7F) + 空白文字
 ## 1.1 識別子 - Identifiers
 ```
 Syntax:
-  op      ::= opchar {opchar}
+  op      ::= opchar+
   varid   ::= lower idrest
   plainid ::= upper idrest
             | varid
@@ -43,7 +43,8 @@ Syntax:
 ### 1.3.1 整数リテラル - Integer Literals
 ```
 Syntax:
-  integerLiteral ::= (decimalNumeral | hexNumeral)
+  integerLiteral ::= decimalNumeral
+                   | hexNumeral
   decimalNumeral ::= '0' | nonZeroDigit {digit}
   hexNumeral     ::= '0' 'x' hexDigit+
   hexDigit       ::= digit | 'a' | ... | 'f'
@@ -57,6 +58,7 @@ Syntax:
 Syntax:
   booleanLiteral ::= 'o' | 'x'
 ```
+oは真，xは偽を表します．
 
 ### 1.3.3 文字リテラル - Character Literals
 ```
@@ -136,13 +138,11 @@ Syntax:
   FuncDcl             ::= FuncSig ':' Type
   Def                 ::= 'def' FuncDef
   FuncDef             ::= FuncSig [':' Type] '=' Expr
-  FuncSig             ::= id [FuncTypeParamClause] ParamClauses
+  FuncSig             ::= id [FuncTypeParamClause] ParamClause
   FuncTypeParamClause ::= '[' TypeParam {',' TypeParam} ']'
-  ParamClauses        ::= {ParamClause}
-  ParamClause         ::= [nl] '(' [Params] ')'
+  ParamClause         ::= '(' [Params] ')'
   Params              ::= Param {',' Param}
-  Param               ::= id [':' ParamType]
-  ParamType           ::= Type
+  Param               ::= id [':' Type]
 ```
 関数宣言はdef f psig: Tの形をとります．
 ここで，fは関数名，psigはそのパラメータシグニチャ，Tはその結果型です．
