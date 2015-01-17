@@ -12,7 +12,7 @@ MargのソースコードはASCII printable characters(0x21-0x7F) + 空白文字
 6. 演算子文字 (Operator characters) : ASCII printable characters (0x20-0x7E)のうち上記を除くもの全てから成ります．  
 
 ## 1.1 識別子 - Identifiers
-```
+```ebnf
 Syntax:
   op      ::= opchar+
   varid   ::= lower idrest
@@ -24,14 +24,14 @@ Syntax:
 ```
 
 ## 1.2 改行文字 - Newline Characters
-```
+```ebnf
 Syntax:
   semi ::= ';' | nl {nl}
 ```
 
 ## 1.3 リテラル - Literals
 整数，文字，ブール値，文字列用のリテラルがあります．  
-```
+```ebnf
 Syntax:
   Literal ::= ['-'] integerLiteral
             |  booleanLiteral
@@ -41,7 +41,7 @@ Syntax:
 ```
 
 ### 1.3.1 整数リテラル - Integer Literals
-```
+```ebnf
 Syntax:
   integerLiteral ::= decimalNumeral
                    | hexNumeral
@@ -54,14 +54,14 @@ Syntax:
 
 
 ### 1.3.2 真偽値リテラル - Boolean Literals
-```
+```ebnf
 Syntax:
   booleanLiteral ::= 'o' | 'x'
 ```
 oは真，xは偽を表します．
 
 ### 1.3.3 文字リテラル - Character Literals
-```
+```ebnf
 Syntax:
   characterLiteral ::= '\'' printableChar '\''
                      | '\'' charEscapeSeq '\''
@@ -70,7 +70,7 @@ Syntax:
 文字リテラルは引用符で囲まれた単一文字です．  
 
 ### 1.3.4 文字列リテラル - String Literals
-```
+```ebnf
 Syntax:
   stringLiteral ::= '\"' {stringElement} '\"'
   stringElement ::= printableCharNoDoubleQuote | charEscapeSeq
@@ -106,7 +106,7 @@ Syntax:
 そのうち書きます
 
 # 3 宣言と定義 - Basic Declarations and Definitions
-```
+```ebnf
 Syntax:
   Dcl ::= 'let' ValDcl
         | 'def' FunDcl
@@ -114,7 +114,7 @@ Syntax:
 *宣言*は名前を導入します．
 
 ## 3.1 値宣言と定義 - Value Declarations and Definitions
-```
+```ebnf
 Syntax:
   Dcl    ::= 'let' ValDcl
   ValDcl ::= ids ':' Type
@@ -125,14 +125,14 @@ Syntax:
 値宣言`let x : T`は，型Tの値の名前としてxを導入します．
 
 ## 3.2 型パラメータ - Type Parameters
-```
+```ebnf
 Syntax:
   TypeParamClause  ::= '<' TypeParam {',' TypeParam} '>'
   TypeParam        ::= id [TypeParamClause] [':' Type]
 ```
 
 ## 3.3 関数宣言と定義 - Function Declarations and Definitions
-```
+```ebnf
 Syntax:
   Dcl                 ::= 'def' FuncDcl
   FuncDcl             ::= FuncSig ':' Type
@@ -149,17 +149,18 @@ Syntax:
 関数定義def f psig: T = eは，*関数本体*e, すなわち関数の結果を定義する式も含んでいます．
 
 ## 3.3 use節 - Use Clauses
-```
+```ebnf
 Syntax:
-  Import          ::= 'use' ImportExpr
-  ImportExpr      ::= StableId '.' (id | '*')
+  Use          ::= 'use' ImportExpr
+  UseExpr      ::= StableId '.' (id | '*')
 ```
 Javaにおけるimportと同様に，パッケージあるいはクラスをインポートします．
 
 ## 4 式 - Expressions
-```
+```ebnf
 Syntax:
   Expr ::= 'if' Expr ':' {nl} Expr ['else' Expr]
          | 'for' id '<-' Expr ':' {nl} Expr
+         | a
 ```
 
