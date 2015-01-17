@@ -125,7 +125,7 @@ Syntax:
 ## 3.2 型パラメータ - Type Parameters
 ```
 Syntax:
-  TypeParamClause  ::= '[' TypeParam {',' TypeParam} ']'
+  TypeParamClause  ::= '<' TypeParam {',' TypeParam} '>'
   TypeParam        ::= id [TypeParamClause] [':' Type]
 ```
 
