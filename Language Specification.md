@@ -151,7 +151,7 @@ Syntax:
 ## 3.3 use節 - Use Clauses
 ```ebnf
 Syntax:
-  Use          ::= 'use' ImportExpr
+  Use          ::= 'use' UseExpr
   UseExpr      ::= StableId '.' (id | '*')
 ```
 Javaにおけるimportと同様に，パッケージあるいはクラスをインポートします．
@@ -159,8 +159,31 @@ Javaにおけるimportと同様に，パッケージあるいはクラスをイ�
 ## 4 式 - Expressions
 ```ebnf
 Syntax:
-  Expr ::= 'if' Expr ':' {nl} Expr ['else' Expr]
-         | 'for' id '<-' Expr ':' {nl} Expr
-         | a
+  Expr        ::= 'if' Expr ':' {nl} Expr ['else' Expr]
+                | 'for' id '<-' Expr ':' {nl} Expr
+                | PrefixExpr
+  PrefixExpr  ::= ['-' | '+' | '~' | '!'] SimpleExpr
+  SimpleExpr  ::= BlockExpr
+                | SimpleExpr1
+                | 'new' id '(' Exprs ')'
+  SimpleExpr1 ::= Literal
+                | Path
+                | '(' Expr ')'
+                | SimpleExpr '.' id s
+                | SimpleExpr1 ArgumentExprs
+  Exprs       ::= Expr {',' Expr}
+  BlockExpr   ::= '{' Block '}'
+  Block       ::= {BlockStat semi} [ResultExpr]
+  BlockStat   ::= Use
+                | Def
+                | Expr1
+  ResultExpr  ::= Expr1
+```
+
+### 4.1 関数適用 - Function Applications
+```ebnf
+Syntax:
+  SimpleExpr ::= SimpleExpr1 ArgumentExprs
+  ArgumentExprs ::= '(' [Exprs] ')'
 ```
 
