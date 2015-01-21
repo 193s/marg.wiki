@@ -183,7 +183,8 @@ Syntax:
 ### 4.1 関数適用 - Function Applications
 ```ebnf
 Syntax:
-  SimpleExpr ::= SimpleExpr1 ArgumentExprs
-  ArgumentExprs ::= '(' [Exprs] ')'
+  SimpleExpr    ::= SimpleExpr1 ArgumentExprs
+  ArgumentExprs ::= Expr
+                  | '(' [Exprs] ')'
 ```
 
