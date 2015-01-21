@@ -26,7 +26,7 @@ Syntax:
 ## 1.2 改行文字 - Newline Characters
 ```ebnf
 Syntax:
-  semi ::= ';' | nl {nl}
+  semi ::= ';' | nl+
 ```
 
 ## 1.3 リテラル - Literals
